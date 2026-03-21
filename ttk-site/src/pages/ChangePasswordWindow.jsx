@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function ChangePasswordWindow({ user, onSave, onClose }) {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const navigate = useNavigate();
 
 
   const handleSave = () => {
@@ -19,15 +21,14 @@ function ChangePasswordWindow({ user, onSave, onClose }) {
       return;
     }
 
-    onSave(user.id, newPassword);
-    onClose();
+    //onSave(user.id, newPassword);
   };
 
   const openEye = "https://cdn-icons-png.flaticon.com/512/709/709612.png";
   const closeEye = "https://cdn-icons-png.flaticon.com/512/2767/2767146.png";
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-sky-200 bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white p-10 rounded-lg shadow-lg w-96">
         <h1 className="text-2xl font-bold mb-3 flex justify-beetween items-center">
         Смена пароля<span className="dark:text-rose-700 font-bold [text-shadow:0_0_4px_rgba(139,0,0,0.3)] ml-2">{user?.login}</span>
@@ -92,7 +93,7 @@ function ChangePasswordWindow({ user, onSave, onClose }) {
             Сохранить
           </button>
           <button
-            onClick={onClose}
+            onClick={() => navigate('/login')}
             className="bg-gray-200 hover:bg-gray-300 text-black font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200 flex-1"
           >
             Отмена

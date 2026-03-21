@@ -1,8 +1,7 @@
 import "../App.css"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import openEye from "../assets/eye-close-up-svgrepo-com.svg"
-import closeEye from "../assets/eye-password-hide-svgrepo-com.svg"
+import axios from "axios"
 
 export default function Registration() {
     const [showPassword, setShowPassword] = useState(false)
@@ -15,11 +14,60 @@ export default function Registration() {
     })
     const navigate = useNavigate()
 
+    const passwordsMatch = formData.password === formData.confirmPassword;
+
     const handleLogin = () => {
         navigate('/login')
     }
 
-    const passwordsMatch = formData.password === formData.confirmPassword;
+    const handleRegister = async () => {
+        if (!formData.fullname || !formData.username || !formData.password || !formData.confirmPassword) {
+            alert('Пожалуйста, заполните все поля');
+            return;
+        }
+
+        const fullnameRegex = /^[А-Яа-яЁё\s-]+$/;
+        const usernameRegex = /^[A-Za-z]+$/;
+        const passwordRegex = /^[A-Za-z0-9!@#$%^&*]+$/;
+
+        if (!fullnameRegex.test(formData.fullname.trim())) {
+            alert('ФИО должно содержать только русские буквы, пробелы и дефис');
+            return;
+        }
+
+        if (!usernameRegex.test(formData.username)) {
+            alert('Логин должен содержать только латинские буквы');
+            return;
+        }
+
+        if (!passwordRegex.test(formData.password)) {
+            alert('Пароль должен содержать только латинские буквы, цифры и символы !@#$%^&*');
+            return;
+        }
+
+        if (!passwordsMatch) {
+            alert('Пароли не совпадают');
+            return;
+        }
+
+        try {
+            const response = await axios.post('https://example.com/api/register', {
+                fullname: formData.fullname,
+                username: formData.username,
+                password: formData.password,
+            });
+
+            console.log('Регистрация ответ сервера:', response.data);
+            alert('Регистрация успешна');
+            navigate('/login');
+        } catch (error) {
+            console.error('Ошибка регистрации:', error);
+            alert('Ошибка при регистрации, попробуйте позже');
+        }
+    }
+
+    const openEye = "https://cdn-icons-png.flaticon.com/512/709/709612.png";
+    const closeEye = "https://cdn-icons-png.flaticon.com/512/2767/2767146.png";
 
     return (
         <>
@@ -31,13 +79,27 @@ export default function Registration() {
                             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="fullname">
                                 ФИО (Только кириллицей)
                             </label>
-                            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="fullname" type="text" placeholder="Полное имя" />
+                            <input
+                                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                id="fullname"
+                                type="text"
+                                placeholder="Полное имя"
+                                value={formData.fullname}
+                                onChange={(e) => setFormData({ ...formData, fullname: e.target.value })}
+                            />
                         </div>
                         <div className="mb-4">
                             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="username">
                                 Логин (только латиницей)
                             </label>
-                            <input className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="username" type="text" placeholder="Логин" />
+                            <input
+                                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                id="username"
+                                type="text"
+                                placeholder="Логин"
+                                value={formData.username}
+                                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                            />
                         </div>
                         <div className="mb-4">
                             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
@@ -63,7 +125,7 @@ export default function Registration() {
                             {passwordsMatch ? null : <p className="text-red-500 text-xs italic mt-2">Пароли не совпадают</p>}  
                         </div>
                         <div className="flex items-center justify-between gap-4">
-                            <button className="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200" type="button">
+                            <button onClick={handleRegister} className="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200" type="button">
                                 Зарегистрироваться
                             </button>
                             <button onClick={handleLogin} className="bg-gray-200 hover:bg-gray-300 text-black font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200" type="button">

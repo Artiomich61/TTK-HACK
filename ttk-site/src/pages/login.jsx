@@ -1,8 +1,7 @@
 import "../App.css"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import openEye from "../assets/eye-close-up-svgrepo-com.svg"
-import closeEye from "../assets/eye-password-hide-svgrepo-com.svg"
+
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false)
@@ -11,6 +10,9 @@ export default function Login() {
     const handleSignUp = () => {
         navigate('/registration')
     }
+
+    const openEye = "https://cdn-icons-png.flaticon.com/512/709/709612.png";
+    const closeEye = "https://cdn-icons-png.flaticon.com/512/2767/2767146.png";
 
     return (
         <>
@@ -44,6 +46,9 @@ export default function Login() {
                             </button>
                         </div>
                     </form>
+                    <a href="/password-change" className="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 mt-5">
+                            Забыли пароль?
+                    </a>
                 </div>
             </div>
         </>
