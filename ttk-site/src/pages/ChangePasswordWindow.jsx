@@ -3,6 +3,9 @@ import { useState } from 'react';
 function ChangePasswordWindow({ user, onSave, onClose }) {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
 
   const handleSave = () => {
     if (newPassword !== confirmPassword) {
@@ -20,95 +23,85 @@ function ChangePasswordWindow({ user, onSave, onClose }) {
     onClose();
   };
 
-  const modalOverlayStyle = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1000
-  };
-
-  const modalStyle = {
-    backgroundColor: 'white',
-    padding: '40px',
-    borderRadius: '12px',
-    width: '300px',
-    boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
-  };
-
-  const inputStyle = {
-    width: '100%',
-    padding: '10px',
-    border: '1px solid #ddd',
-    borderRadius: '6px',
-    fontSize: '14px',
-    boxSizing: 'border-box'
-  };
-
-  const saveButtonStyle = {
-    width: '100%',
-    padding: '10px',
-    backgroundColor: '#4CAF50',
-    color: 'white',
-    border: 'none',
-    borderRadius: '6px',
-    fontSize: '16px',
-    cursor: 'pointer',
-    marginBottom: '10px'
-  };
-
-  const cancelButtonStyle = {
-    width: '100%',
-    padding: '10px',
-    backgroundColor: '#f5f5f5',
-    color: '#333',
-    border: 'none',
-    borderRadius: '6px',
-    fontSize: '16px',
-    cursor: 'pointer'
-  };
+  const openEye = "https://cdn-icons-png.flaticon.com/512/709/709612.png";
+  const closeEye = "https://cdn-icons-png.flaticon.com/512/2767/2767146.png";
 
   return (
-    <div style={modalOverlayStyle}>
-      <div style={modalStyle}>
-        
-        <h2 style={{ marginBottom: '20px', fontSize: '24px' }}>Смена пароля</h2>
-        <p style={{ marginBottom: '20px', color: '#666' }}>
-          для {user?.login}
-        </p>
-        <div style={{marginBottom: '15px'}}>
-          
-          <input
-            type="password"
-            placeholder='Новый пароль'
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            style={inputStyle}
-            
-          />
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white p-10 rounded-lg shadow-lg w-96">
+        <h1 className="text-2xl font-bold mb-3 flex justify-beetween items-center">
+        Смена пароля<span className="dark:text-rose-700 font-bold [text-shadow:0_0_4px_rgba(139,0,0,0.3)] ml-2">{user?.login}</span>
+        </h1>
+        <div className="mb-4">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Новый пароль
+          </label>
+          <div className="flex justify-between items-center shadow appearance-none border rounded w-full py-2 px-3 gap-1.5">
+            <input
+              className="flex-auto appearance-none text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              type={showNewPassword ? "text" : "password"}
+              placeholder="Новый пароль"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+            <button
+              className="flex-none border-l border-l-gray-500 pl-2"
+              type="button"
+              onClick={() => setShowNewPassword(!showNewPassword)}
+            >
+              <img
+                src={showNewPassword ? closeEye : openEye}
+                alt={showNewPassword ? "Скрыть пароль" : "Показать пароль"}
+                className="w-5 h-5 cursor-pointer"
+              />
+            </button>
+          </div>
         </div>
 
-        <div style={{marginBottom: '20px'}}>
-          
-          <input
-            type="password"
-            placeholder="Подтведите пароль"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            style={inputStyle}
-          />
+        <div className="mb-6">
+          <label className="block text-gray-700 text-sm font-bold mb-2">
+            Подтвердите пароль
+          </label>
+          <div className="flex justify-between items-center shadow appearance-none border rounded w-full py-2 px-3 gap-1.5">
+            <input
+              className="flex-auto appearance-none text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Подтвердите пароль"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+            <button
+              className="flex-none border-l border-l-gray-500 pl-2"
+              type="button"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            >
+              <img
+                src={showConfirmPassword ? closeEye : openEye}
+                alt={showConfirmPassword ? "Скрыть пароль" : "Показать пароль"}
+                className="w-5 h-5 cursor-pointer"
+              />
+            </button>
+          </div>
         </div>
 
-        <button onClick={handleSave} style={saveButtonStyle}>Сохранить</button>
-        <button onClick={onClose} style={cancelButtonStyle}>Отмена</button>
+        <div className="flex items-center justify-between gap-4">
+          <button
+            onClick={handleSave}
+            className="bg-blue-500 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200 flex-1"
+          >
+            Сохранить
+          </button>
+          <button
+            onClick={onClose}
+            className="bg-gray-200 hover:bg-gray-300 text-black font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200 flex-1"
+          >
+            Отмена
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
 export default ChangePasswordWindow;
+
