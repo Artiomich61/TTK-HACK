@@ -93,7 +93,13 @@ function ChangePasswordWindow({ user, onSave, onClose }) {
             Сохранить
           </button>
           <button
-            onClick={() => navigate('/login')}
+            onClick={() => {
+              if (onClose) {
+                onClose();
+              } else {
+                navigate(-1);
+              }
+            }}
             className="bg-gray-200 hover:bg-gray-300 text-black font-semibold py-2 px-4 rounded focus:outline-none focus:shadow-outline duration-200 flex-1"
           >
             Отмена
